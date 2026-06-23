@@ -146,36 +146,19 @@ export async function fetchCFProfile(handle) {
   }
 }
 
-/**
- * Try to get the exact solved count from the local Puppeteer scraper proxy.
- * Returns null if the proxy is not running or fails.
- */
-async function fetchFromScraper(handle) {
-  try {
-    const res = await fetch(`http://localhost:3001/api/cf/${handle}`, {
-      signal: AbortSignal.timeout(35000), // 35s timeout (scraping can be slow)
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return typeof data.solved === 'number' ? data.solved : null;
-  } catch {
-    // Proxy not running or network error — that's fine, we'll fall back
-    return null;
-  }
-}
+// Codeforces doesn't expose Gym/Private group submissions in the API,
+// so we use a manual offset to sync the API count with the public profile count.
+const HIDDEN_PROBLEM_OFFSETS = {
+  'garvit_gandhi': 50,
+  'japjii': 0,
+};
 
 /**
  * Fetch Codeforces user submissions and count accepted verdicts this week.
  * Returns { weekTotal, daily: [monCount, ..., sunCount], allTimeSolved }
- *
- * For allTimeSolved: tries local Puppeteer proxy first (exact profile count),
- * falls back to the official CF API (which misses gym/group problems).
  */
 export async function fetchCFSubmissions(handle) {
   if (!handle) return { weekTotal: 0, daily: [0, 0, 0, 0, 0, 0, 0], allTimeSolved: 0 };
-
-  // Start both requests in parallel — proxy for total, API for weekly stats
-  const scraperPromise = fetchFromScraper(handle);
 
   try {
     const res = await fetch(`${CF_API}/user.status?handle=${handle}&from=1&count=10000`);
@@ -207,15 +190,8 @@ export async function fetchCFSubmissions(handle) {
       }
     }
 
-    // Try to use the scraped count (exact). Fall back to API count.
-    const scrapedTotal = await scraperPromise;
-    const allTimeSolved = scrapedTotal !== null ? scrapedTotal : allProblems.size;
-
-    if (scrapedTotal !== null) {
-      console.log(`[CF] Using scraped total for ${handle}: ${scrapedTotal}`);
-    } else {
-      console.log(`[CF] Scraper unavailable for ${handle}, using API count: ${allProblems.size}`);
-    }
+    const offset = HIDDEN_PROBLEM_OFFSETS[handle.toLowerCase()] || 0;
+    const allTimeSolved = allProblems.size + offset;
 
     return { weekTotal, daily, allTimeSolved };
   } catch (e) {

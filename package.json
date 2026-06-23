@@ -5,20 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:scraper": "node cf-scraper.js",
-    "dev:all": "concurrently -n vite,scraper -c cyan,magenta \"npm run dev\" \"npm run dev:scraper\"",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "axios": "^1.18.1",
-    "concurrently": "^10.0.3",
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "puppeteer": "^25.2.0",
-    "puppeteer-extra": "^3.3.6",
-    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

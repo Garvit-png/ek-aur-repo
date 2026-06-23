@@ -146,12 +146,20 @@ export async function fetchCFProfile(handle) {
   }
 }
 
-// Codeforces doesn't expose Gym/Private group submissions in the API,
-// so we use a manual offset to sync the API count with the public profile count.
-const HIDDEN_PROBLEM_OFFSETS = {
-  'garvit_gandhi': 50,
-  'japjii': 0,
-};
+export function getHiddenOffsets() {
+  try {
+    const raw = localStorage.getItem('cf_offsets');
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    'garvit_gandhi': 50,
+    'japjii': 0,
+  };
+}
+
+export function saveHiddenOffsets(offsets) {
+  localStorage.setItem('cf_offsets', JSON.stringify(offsets));
+}
 
 /**
  * Fetch Codeforces user submissions and count accepted verdicts this week.
@@ -190,7 +198,8 @@ export async function fetchCFSubmissions(handle) {
       }
     }
 
-    const offset = HIDDEN_PROBLEM_OFFSETS[handle.toLowerCase()] || 0;
+    const offsets = getHiddenOffsets();
+    const offset = offsets[handle.toLowerCase()] || 0;
     const allTimeSolved = allProblems.size + offset;
 
     return { weekTotal, daily, allTimeSolved };

@@ -1,0 +1,67 @@
+.main-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.battle-arena {
+  animation: cardEntrance 0.6s ease forwards;
+}
+
+.players-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--grey);
+  border: 2px solid var(--red);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.5rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  z-index: 300;
+  transform: translateX(200%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 300px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  color: var(--white);
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+/* Confetti Container */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 5s linear forwards;
+  top: -20px;
+}
+
+@media (max-width: 900px) {
+  .players-row {
+    grid-template-columns: 1fr;
+  }
+}

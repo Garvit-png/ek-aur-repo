@@ -1,0 +1,235 @@
+.config-section {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.config-card {
+  background: var(--card-bg);
+  border: 3px solid var(--red);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px rgba(224, 27, 36, 0.3), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  animation: cardEntrance 0.6s ease forwards;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  text-align: center;
+  letter-spacing: 3px;
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 var(--red);
+  margin-bottom: 1.5rem;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.player-config {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.player-avatar-upload {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px dashed var(--red);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.player-avatar-upload.p1-border {
+  border-color: var(--p1-color);
+}
+
+.player-avatar-upload.p2-border {
+  border-color: var(--p2-color);
+}
+
+.player-avatar-upload:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-img.hidden {
+  display: none;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.avatar-placeholder.hidden {
+  display: none;
+}
+
+.avatar-placeholder span {
+  font-size: 2.2rem;
+}
+
+.avatar-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.player-fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.field-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.p1-input:focus {
+  border-color: var(--p1-color);
+  box-shadow: 0 0 12px rgba(224, 27, 36, 0.4);
+}
+
+.p2-input:focus {
+  border-color: var(--p2-color);
+  box-shadow: 0 0 12px rgba(28, 110, 243, 0.4);
+}
+
+.field-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* VS Divider */
+.vs-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 2rem;
+}
+
+.vs-text {
+  font-family: var(--font-head);
+  font-size: 3.5rem;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgba(224, 27, 36, 0.3);
+  letter-spacing: 4px;
+  animation: vsPulse 2s ease-in-out infinite;
+}
+
+.lightning {
+  font-size: 2rem;
+  animation: lightning 1s ease-in-out infinite;
+}
+
+/* Battle Button */
+.battle-btn {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 2rem auto 0;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 20px var(--red), 0 4px 0 var(--red-dark);
+}
+
+.battle-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px var(--red), 0 7px 0 var(--red-dark);
+}
+
+.battle-btn:active {
+  transform: translateY(1px);
+}
+
+.btn-text {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  color: var(--yellow);
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.btn-glitch {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta));
+  opacity: 0;
+  animation: btnGlitch 4s infinite;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-divider {
+    flex-direction: row;
+    gap: 1rem;
+    padding-top: 0;
+  }
+
+  .vs-text {
+    font-size: 2.5rem;
+  }
+}

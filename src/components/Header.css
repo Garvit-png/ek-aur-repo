@@ -1,0 +1,72 @@
+.site-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+  background: linear-gradient(180deg, rgba(224, 27, 36, 0.15) 0%, transparent 100%);
+  border-bottom: 3px solid var(--red);
+  overflow: hidden;
+}
+
+.header-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(224, 27, 36, 0.03) 10px,
+    rgba(224, 27, 36, 0.03) 20px
+  );
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.spider-icon {
+  font-size: 2.5rem;
+  animation: spin 8s linear infinite;
+}
+
+.spider-icon.reverse {
+  animation-direction: reverse;
+}
+
+.site-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 4px;
+  color: var(--yellow);
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 rgba(224, 27, 36, 0.4);
+}
+
+.site-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1.5vw, 0.9rem);
+  color: var(--cyan);
+  letter-spacing: 3px;
+  margin-top: 0.5rem;
+}
+
+.week-badge {
+  display: inline-block;
+  background: var(--red);
+  color: var(--yellow);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  padding: 0.3rem 1.2rem;
+  border-radius: 20px;
+  margin-top: 0.8rem;
+  border: 2px solid var(--yellow);
+  box-shadow: 0 0 15px var(--red);
+}

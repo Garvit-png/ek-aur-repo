@@ -1,0 +1,128 @@
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.leaderboard-card {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.leaderboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.lc-leaderboard {
+  border-color: rgba(245, 166, 35, 0.4);
+}
+
+.lc-leaderboard:hover {
+  box-shadow: 0 5px 20px rgba(245, 166, 35, 0.15);
+}
+
+.cf-leaderboard {
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.cf-leaderboard:hover {
+  box-shadow: 0 5px 20px rgba(59, 130, 246, 0.15);
+}
+
+.wins-leaderboard {
+  border-color: rgba(245, 196, 0, 0.4);
+}
+
+.wins-leaderboard:hover {
+  box-shadow: 0 5px 20px rgba(245, 196, 0, 0.15);
+}
+
+.lb-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lb-icon {
+  font-size: 1.3rem;
+}
+
+.lb-header h3 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: var(--yellow);
+}
+
+.lb-entries {
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lb-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.2s;
+  animation: entrySlide 0.5s ease forwards;
+}
+
+.lb-entry:hover {
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(3px);
+}
+
+.lb-rank {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.lb-rank.gold {
+  color: var(--yellow);
+  text-shadow: 0 0 10px var(--yellow);
+}
+
+.lb-rank.silver {
+  color: #C0C0C0;
+}
+
+.lb-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--yellow);
+}
+
+.lb-name {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.lb-count {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--yellow);
+}
+
+@media (max-width: 900px) {
+  .leaderboard-row {
+    grid-template-columns: 1fr;
+  }
+}

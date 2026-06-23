@@ -1,0 +1,137 @@
+.section-wrap {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.chart-container {
+  position: relative;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.p1-dot {
+  background: var(--p1-color);
+  box-shadow: 0 0 8px var(--p1-color);
+}
+
+.p2-dot {
+  background: var(--p2-color);
+  box-shadow: 0 0 8px var(--p2-color);
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1rem;
+  align-items: end;
+  min-height: 200px;
+  padding: 1rem 0.5rem 0;
+  position: relative;
+}
+
+.bar-chart::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bar-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  order: 1;
+}
+
+.today-label {
+  color: var(--yellow);
+  font-weight: 700;
+  text-shadow: 0 0 5px var(--yellow);
+}
+
+.bars {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 160px;
+}
+
+.bar {
+  width: 20px;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  position: relative;
+  transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  animation: barGrow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.bar::after {
+  content: attr(data-val);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.bar:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.bar-p1 {
+  background: linear-gradient(to top, var(--red-dark), var(--red));
+  box-shadow: 0 -2px 10px rgba(224, 27, 36, 0.3);
+}
+
+.bar-p2 {
+  background: linear-gradient(to top, var(--blue-dark), var(--blue));
+  box-shadow: 0 -2px 10px rgba(28, 110, 243, 0.3);
+}
+
+.bar:hover {
+  filter: brightness(1.2);
+}
+
+@media (max-width: 600px) {
+  .bar {
+    width: 12px;
+  }
+}

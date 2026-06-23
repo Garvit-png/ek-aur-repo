@@ -1,0 +1,156 @@
+.record-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.record-side {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  border: 2px solid;
+  min-width: 140px;
+  transition: transform 0.3s;
+}
+
+.record-side:hover {
+  transform: translateY(-4px);
+}
+
+.p1-record {
+  border-color: var(--p1-color);
+  box-shadow: 0 0 20px rgba(224, 27, 36, 0.2);
+}
+
+.p2-record {
+  border-color: var(--p2-color);
+  box-shadow: 0 0 20px rgba(28, 110, 243, 0.2);
+}
+
+.record-name {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.record-wins {
+  font-family: var(--font-head);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--yellow);
+  text-shadow: 0 0 20px var(--yellow);
+  display: inline-block;
+}
+
+.record-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.record-divider {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.record-score-text {
+  font-family: var(--font-head);
+  font-size: 2.5rem;
+  color: var(--yellow);
+  letter-spacing: 4px;
+}
+
+.record-ties {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.history-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid;
+  font-size: 0.9rem;
+  animation: entrySlide 0.4s ease;
+  transition: background 0.2s;
+}
+
+.history-entry:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.history-entry.p1-win {
+  border-color: var(--p1-color);
+}
+
+.history-entry.p2-win {
+  border-color: var(--p2-color);
+}
+
+.history-entry.tie {
+  border-color: var(--yellow);
+}
+
+.history-week {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  flex: 1;
+}
+
+.history-score {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  color: var(--white);
+  padding: 0 1rem;
+}
+
+.history-winner {
+  font-weight: 700;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  min-width: 100px;
+  text-align: right;
+}
+
+.history-entry.p1-win .history-winner {
+  color: var(--p1-color);
+}
+
+.history-entry.p2-win .history-winner {
+  color: var(--p2-color);
+}
+
+.history-entry.tie .history-winner {
+  color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+  .record-wins {
+    font-size: 3rem;
+  }
+}

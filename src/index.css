@@ -1,0 +1,334 @@
+/* ============================================================
+   CODE BATTLE ARENA — Miles Morales Spider-Verse Theme
+   Global Styles & Design System
+   ============================================================ */
+
+/* ── Design Tokens ─────────────────────────────── */
+:root {
+  --red: #E01B24;
+  --red-dark: #9a0e13;
+  --red-glow: rgba(224, 27, 36, 0.5);
+  --yellow: #F5C400;
+  --yellow-glow: rgba(245, 196, 0, 0.5);
+  --blue: #1C6EF3;
+  --blue-dark: #0a3a8a;
+  --blue-glow: rgba(28, 110, 243, 0.5);
+  --cyan: #00E5FF;
+  --magenta: #FF00FF;
+  --purple: #7C3AED;
+  --green: #00E676;
+  --black: #050505;
+  --dark: #0A0A14;
+  --white: #F8F8F8;
+  --grey: #1A1A2E;
+  --card-bg: rgba(10, 10, 20, 0.82);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --p1-color: #E01B24;
+  --p2-color: #1C6EF3;
+  --lc-color: #F5A623;
+  --cf-color: #3B82F6;
+  --font-head: 'Bangers', cursive;
+  --font-mono: 'Orbitron', monospace;
+  --font-body: 'Comic Neue', cursive;
+  --font-ui: 'Inter', sans-serif;
+  --glow-p1: 0 0 30px rgba(224, 27, 36, 0.5), 0 0 60px rgba(224, 27, 36, 0.25);
+  --glow-p2: 0 0 30px rgba(28, 110, 243, 0.5), 0 0 60px rgba(28, 110, 243, 0.25);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+}
+
+/* ── Reset & Base ──────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ── Scrollbars ────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 3px;
+}
+
+/* ── Background Canvas ─────────────────────────── */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Halftone Overlay ──────────────────────────── */
+.halftone-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ── Comic Bursts ──────────────────────────────── */
+.comic-burst {
+  position: fixed;
+  font-family: var(--font-head);
+  font-size: 3.5rem;
+  pointer-events: none;
+  z-index: 2;
+  animation: burstFloat 6s ease-in-out infinite;
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+  user-select: none;
+}
+
+.comic-burst.pow {
+  top: 8%;
+  right: 5%;
+  color: var(--yellow);
+  animation-delay: 0s;
+}
+
+.comic-burst.zap {
+  bottom: 12%;
+  left: 3%;
+  color: var(--cyan);
+  animation-delay: 2s;
+}
+
+.comic-burst.boom {
+  top: 55%;
+  right: 2%;
+  color: var(--magenta);
+  animation-delay: 4s;
+}
+
+.comic-burst.wham {
+  top: 30%;
+  left: 5%;
+  color: var(--green);
+  animation-delay: 3s;
+}
+
+@keyframes burstFloat {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(5deg) scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* ── Glitch Text Effect ────────────────────────── */
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+}
+
+.glitch-text::before {
+  color: var(--cyan);
+  animation: glitch1 3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch-text::after {
+  color: var(--magenta);
+  animation: glitch2 3s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch1 {
+  0%, 94%, 100% { transform: translate(0); }
+  95% { transform: translate(-3px, 1px); }
+  97% { transform: translate(3px, -1px); }
+  99% { transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch2 {
+  0%, 92%, 100% { transform: translate(0); }
+  93% { transform: translate(3px, -2px); }
+  95% { transform: translate(-3px, 1px); }
+  98% { transform: translate(2px, 3px); }
+}
+
+/* ── Spin animation ────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Ring Rotate ───────────────────────────────── */
+@keyframes ringRotate {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Crown Bounce ──────────────────────────────── */
+@keyframes crownBounce {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-5px) rotate(10deg); }
+}
+
+/* ── Entry Slide ───────────────────────────────── */
+@keyframes entrySlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── VS Pulse ──────────────────────────────────── */
+@keyframes vsPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ── Lightning Flash ───────────────────────────── */
+@keyframes lightning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Spider Swing ──────────────────────────────── */
+@keyframes spiderSwing {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+
+/* ── Card Entrance ─────────────────────────────── */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Bar Grow ──────────────────────────────────── */
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+/* ── Confetti ───────────────────────────────────── */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Pulse Ring ─────────────────────────────────── */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+/* ── BTN Glitch ─────────────────────────────────── */
+@keyframes btnGlitch {
+  0%, 88%, 100% { opacity: 0; clip-path: none; }
+  89% { opacity: 0.3; clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); }
+  91% { opacity: 0.3; clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+  93% { opacity: 0; }
+}
+
+/* ── Number Pop ─────────────────────────────────── */
+@keyframes numberPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.number-pop {
+  animation: numberPop 0.4s ease;
+}
+
+/* ── Responsive Utility ─────────────────────────── */
+@media (max-width: 900px) {
+  .comic-burst {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .comic-burst {
+    display: none;
+  }
+}

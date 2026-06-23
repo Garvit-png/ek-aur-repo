@@ -1,0 +1,95 @@
+.daily-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.daily-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.daily-table th {
+  padding: 1rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.p1-col {
+  color: var(--p1-color) !important;
+}
+
+.p2-col {
+  color: var(--p2-color) !important;
+}
+
+.daily-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.2s;
+}
+
+.daily-table tr:last-child td {
+  border-bottom: none;
+}
+
+.daily-table tr.today-row {
+  background: rgba(245, 196, 0, 0.08);
+}
+
+.daily-table tr.today-row .day-cell {
+  text-shadow: 0 0 10px var(--yellow);
+}
+
+.daily-table tr:hover td {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.day-cell {
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.score-cell {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.p1-score-cell {
+  color: rgba(224, 27, 36, 0.8);
+}
+
+.p2-score-cell {
+  color: rgba(28, 110, 243, 0.8);
+}
+
+.winner-cell {
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-family: var(--font-head);
+  letter-spacing: 1px;
+}
+
+.winner-cell.p1-win {
+  color: var(--p1-color);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.winner-cell.p2-win {
+  color: var(--p2-color);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.winner-cell.tie {
+  color: var(--yellow);
+}

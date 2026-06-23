@@ -29,7 +29,17 @@ import {
 } from './utils/storage';
 
 function App() {
-  const [config, setConfig] = useState(null);
+  const [config, setConfig] = useState({
+    p1Name: 'Garvit Gandhi',
+    p1LC: 'Garvit-07',
+    p1CF: 'garvit_gandhi',
+    p1Avatar: '',
+    p2Name: 'Japinder Kaur',
+    p2LC: 'kaur_japinder',
+    p2CF: 'japjii',
+    p2Avatar: '',
+    isLocked: true,
+  });
   const [loading, setLoading] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
 
@@ -43,10 +53,8 @@ function App() {
   const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
-    const loadedCfg = loadConfig();
-    if (loadedCfg) {
-      setConfig(loadedCfg);
-    }
+    // Hardcoded mode: no need to load config from storage
+
     setHistory(getHistory());
   }, []);
 
@@ -183,27 +191,13 @@ function App() {
       <Header />
 
       <main className="main-content">
-        {!isBattleReady && (
-          <ConfigPanel onStart={handleStartBattle} initialConfig={config} />
+        {!isBattleReady && loading && (
+          <div style={{ textAlign: 'center', marginTop: '4rem', color: '#fff' }}>Loading Battle Data...</div>
         )}
 
         {isBattleReady && (
           <section className="battle-arena">
-            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <button 
-                onClick={() => {
-                  setP1Data(null); 
-                  setP2Data(null); 
-                  const newCfg = { ...config, isLocked: false };
-                  setConfig(newCfg);
-                  saveConfig(newCfg);
-                }}
-                className="refresh-btn"
-                style={{ borderColor: 'rgba(255,255,255,0.3)', color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', padding: '0.3rem 0.8rem' }}
-              >
-                ⚙️ EDIT PLAYERS
-              </button>
-            </div>
+            {/* Edit button removed */}
             
             <div className="players-row">
               <PlayerCard

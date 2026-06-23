@@ -52,61 +52,33 @@ export function getTodayIndex() {
 }
 
 // ────────────────────────────────────────────────
-//  LeetCode API  (uses public GraphQL endpoint proxied through CORS proxies)
+//  LeetCode API (via alfa-leetcode-api)
 // ────────────────────────────────────────────────
-
-const LC_GRAPHQL = 'https://leetcode.com/graphql';
-// We'll use the leetcode public API with a CORS proxy for the browser
-const CORS_PROXY = 'https://corsproxy.io/?url=';
 
 /**
  * Fetch LeetCode user profile + submission calendar.
- * Returns { totalSolved, easySolved, mediumSolved, hardSolved, calendar }
- * calendar = { "timestamp": count, ... }
  */
 export async function fetchLeetCodeProfile(username) {
   if (!username) return null;
-  const query = `
-    query userProfile($username: String!) {
-      matchedUser(username: $username) {
-        username
-        profile {
-          realName
-          ranking
-          userAvatar
-        }
-        submitStatsGlobal {
-          acSubmissionNum {
-            difficulty
-            count
-          }
-        }
-        submissionCalendar
-      }
-    }
-  `;
-
+  
   try {
-    const res = await fetch(CORS_PROXY + encodeURIComponent(LC_GRAPHQL), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, variables: { username } }),
-    });
-    const data = await res.json();
-    const user = data?.data?.matchedUser;
-    if (!user) return null;
+    const statsRes = await fetch(`https://alfa-leetcode-api.onrender.com/${username}`);
+    const statsData = await statsRes.json();
+    
+    if (statsData.errors) return null;
 
-    const stats = user.submitStatsGlobal.acSubmissionNum;
-    const calendar = JSON.parse(user.submissionCalendar || '{}');
+    const calRes = await fetch(`https://alfa-leetcode-api.onrender.com/${username}/calendar`);
+    const calData = await calRes.json();
+    const calendar = JSON.parse(calData.submissionCalendar || '{}');
 
     return {
-      username: user.username,
-      avatar: user.profile?.userAvatar || '',
-      ranking: user.profile?.ranking || 0,
-      totalSolved: stats.find(s => s.difficulty === 'All')?.count || 0,
-      easySolved: stats.find(s => s.difficulty === 'Easy')?.count || 0,
-      mediumSolved: stats.find(s => s.difficulty === 'Medium')?.count || 0,
-      hardSolved: stats.find(s => s.difficulty === 'Hard')?.count || 0,
+      username: username,
+      avatar: statsData.avatar || '',
+      ranking: statsData.ranking || 0,
+      totalSolved: statsData.totalSolved || 0,
+      easySolved: statsData.easySolved || 0,
+      mediumSolved: statsData.mediumSolved || 0,
+      hardSolved: statsData.hardSolved || 0,
       calendar,
     };
   } catch (e) {
@@ -123,8 +95,8 @@ export async function fetchLeetCodeProfile(username) {
 export function countLCWeekly(calendar) {
   if (!calendar) return { weekTotal: 0, daily: [0, 0, 0, 0, 0, 0, 0] };
   const { monday, sunday } = getCurrentWeekRange();
-  const monTs = Math.floor(monday.getTime() / 1000);
-  const sunTs = Math.floor(sunday.getTime() / 1000);
+  const monTs = Math.floor(monday.getTime() / 1000) - 86400; // expanded window for timezone variations
+  const sunTs = Math.floor(sunday.getTime() / 1000) + 86400;
   const daily = [0, 0, 0, 0, 0, 0, 0];
   let weekTotal = 0;
 
@@ -183,8 +155,8 @@ export async function fetchCFSubmissions(handle) {
     if (data.status !== 'OK') return { weekTotal: 0, daily: [0, 0, 0, 0, 0, 0, 0], allTimeSolved: 0 };
 
     const { monday, sunday } = getCurrentWeekRange();
-    const monTs = Math.floor(monday.getTime() / 1000);
-    const sunTs = Math.floor(sunday.getTime() / 1000);
+    const monTs = Math.floor(monday.getTime() / 1000) - 86400;
+    const sunTs = Math.floor(sunday.getTime() / 1000) + 86400;
     const daily = [0, 0, 0, 0, 0, 0, 0];
     let weekTotal = 0;
     const weekProblems = new Set();

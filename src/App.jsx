@@ -8,10 +8,8 @@ import ConfigPanel from './components/ConfigPanel';
 import LoadingScreen from './components/LoadingScreen';
 import PlayerCard from './components/PlayerCard';
 import ScoreBoard from './components/ScoreBoard';
-import BarChart from './components/BarChart';
 import Leaderboard from './components/Leaderboard';
 import RecordHistory from './components/RecordHistory';
-import DailyTable from './components/DailyTable';
 
 // Utils
 import {
@@ -238,13 +236,6 @@ function App() {
               />
             </div>
 
-            <BarChart
-              p1Daily={p1DailyCombined}
-              p2Daily={p2DailyCombined}
-              p1Name={config.p1Name}
-              p2Name={config.p2Name}
-            />
-
             <Leaderboard
               p1Name={config.p1Name}
               p2Name={config.p2Name}
@@ -254,7 +245,6 @@ function App() {
               p2LC={p2Data.lcTotal}
               p1CF={p1Data.cfTotal}
               p2CF={p2Data.cfTotal}
-              historyStats={stats}
             />
 
             <RecordHistory
@@ -262,13 +252,6 @@ function App() {
               p2Name={config.p2Name}
               history={history}
               stats={stats}
-            />
-
-            <DailyTable
-              p1Daily={p1DailyCombined}
-              p2Daily={p2DailyCombined}
-              p1Name={config.p1Name}
-              p2Name={config.p2Name}
             />
           </section>
         )}

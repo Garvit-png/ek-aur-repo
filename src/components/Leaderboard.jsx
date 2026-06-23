@@ -1,6 +1,6 @@
 import './Leaderboard.css';
 
-export default function Leaderboard({ p1Name, p2Name, p1Avatar, p2Avatar, p1LC, p2LC, p1CF, p2CF, historyStats }) {
+export default function Leaderboard({ p1Name, p2Name, p1Avatar, p2Avatar, p1LC, p2LC, p1CF, p2CF }) {
   
   // Sort LC
   const lcData = [
@@ -14,10 +14,10 @@ export default function Leaderboard({ p1Name, p2Name, p1Avatar, p2Avatar, p1LC, 
     { name: p2Name, avatar: p2Avatar, val: p2CF }
   ].sort((a, b) => b.val - a.val);
 
-  // Sort Wins
-  const winsData = [
-    { name: p1Name, avatar: p1Avatar, val: historyStats.p1Wins },
-    { name: p2Name, avatar: p2Avatar, val: historyStats.p2Wins }
+  // Sort Combined Total
+  const combinedData = [
+    { name: p1Name, avatar: p1Avatar, val: p1LC + p1CF },
+    { name: p2Name, avatar: p2Avatar, val: p2LC + p2CF }
   ].sort((a, b) => b.val - a.val);
 
   const renderBoard = (title, icon, data, colorClass) => (
@@ -45,7 +45,7 @@ export default function Leaderboard({ p1Name, p2Name, p1Avatar, p2Avatar, p1LC, 
       <div className="leaderboard-row">
         {renderBoard('LeetCode Total', '🟨', lcData, 'lc-leaderboard')}
         {renderBoard('Codeforces Total', '🔵', cfData, 'cf-leaderboard')}
-        {renderBoard('Weekly Wins', '👑', winsData, 'wins-leaderboard')}
+        {renderBoard('Combined Total', '💥', combinedData, 'wins-leaderboard')}
       </div>
     </div>
   );

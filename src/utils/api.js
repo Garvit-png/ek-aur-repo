@@ -67,6 +67,9 @@ export async function fetchLeetCodeProfile(username) {
     
     if (statsData.errors) return null;
 
+    const solvedRes = await fetch(`https://alfa-leetcode-api.onrender.com/${username}/solved`);
+    const solvedData = await solvedRes.json();
+
     const calRes = await fetch(`https://alfa-leetcode-api.onrender.com/${username}/calendar`);
     const calData = await calRes.json();
     const calendar = JSON.parse(calData.submissionCalendar || '{}');
@@ -75,10 +78,10 @@ export async function fetchLeetCodeProfile(username) {
       username: username,
       avatar: statsData.avatar || '',
       ranking: statsData.ranking || 0,
-      totalSolved: statsData.totalSolved || 0,
-      easySolved: statsData.easySolved || 0,
-      mediumSolved: statsData.mediumSolved || 0,
-      hardSolved: statsData.hardSolved || 0,
+      totalSolved: solvedData.solvedProblem || 0,
+      easySolved: solvedData.easySolved || 0,
+      mediumSolved: solvedData.mediumSolved || 0,
+      hardSolved: solvedData.hardSolved || 0,
       calendar,
     };
   } catch (e) {

@@ -52,12 +52,12 @@ export default function PlayerCard({
         <div className="stat-box lc-stat">
           <div className="stat-label">🟨 LeetCode</div>
           <div className="stat-value">{lcCount}</div>
-          <div className="stat-sub">this week</div>
+          <div className="stat-sub">all time</div>
         </div>
         <div className="stat-box cf-stat">
           <div className="stat-label">🔵 Codeforces</div>
           <div className="stat-value">{cfCount}</div>
-          <div className="stat-sub">this week</div>
+          <div className="stat-sub">all time</div>
         </div>
         <div className="stat-box total-stat">
           <div className="stat-label">💥 TOTAL</div>

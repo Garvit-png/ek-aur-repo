@@ -116,6 +116,7 @@ function App() {
       };
       const p1TotalWeek = p1Obj.lcWeek + p1Obj.cfWeek;
       p1Obj.totalWeek = p1TotalWeek;
+      p1Obj.totalAllTime = p1Obj.lcTotal + p1Obj.cfTotal;
 
       const p2Obj = {
         lcTotal: p2LCProfile?.totalSolved || 0,
@@ -128,6 +129,7 @@ function App() {
       };
       const p2TotalWeek = p2Obj.lcWeek + p2Obj.cfWeek;
       p2Obj.totalWeek = p2TotalWeek;
+      p2Obj.totalAllTime = p2Obj.lcTotal + p2Obj.cfTotal;
 
       setP1Data(p1Obj);
       setP2Data(p2Obj);
@@ -172,8 +174,8 @@ function App() {
   const p1DailyCombined = p1Data ? p1Data.lcDaily.map((v, i) => v + p1Data.cfDaily[i]) : [0,0,0,0,0,0,0];
   const p2DailyCombined = p2Data ? p2Data.lcDaily.map((v, i) => v + p2Data.cfDaily[i]) : [0,0,0,0,0,0,0];
 
-  const p1WeekWinner = isBattleReady && p1Data.totalWeek > p2Data.totalWeek;
-  const p2WeekWinner = isBattleReady && p2Data.totalWeek > p1Data.totalWeek;
+  const p1WeekWinner = isBattleReady && p1Data.totalAllTime > p2Data.totalAllTime;
+  const p2WeekWinner = isBattleReady && p2Data.totalAllTime > p1Data.totalAllTime;
 
   return (
     <>
@@ -210,15 +212,15 @@ function App() {
                 lcHandle={config.p1LC}
                 cfHandle={config.p1CF}
                 avatar={p1Data.avatar}
-                lcCount={p1Data.lcWeek}
-                cfCount={p1Data.cfWeek}
-                total={p1Data.totalWeek}
+                lcCount={p1Data.lcTotal}
+                cfCount={p1Data.cfTotal}
+                total={p1Data.totalAllTime}
                 isWinner={p1WeekWinner}
               />
 
               <ScoreBoard
-                p1Score={p1Data.totalWeek}
-                p2Score={p2Data.totalWeek}
+                p1Score={p1Data.totalAllTime}
+                p2Score={p2Data.totalAllTime}
                 onRefresh={handleRefresh}
                 isBattleActive={true} // could check date if Sunday has passed
               />
@@ -229,9 +231,9 @@ function App() {
                 lcHandle={config.p2LC}
                 cfHandle={config.p2CF}
                 avatar={p2Data.avatar}
-                lcCount={p2Data.lcWeek}
-                cfCount={p2Data.cfWeek}
-                total={p2Data.totalWeek}
+                lcCount={p2Data.lcTotal}
+                cfCount={p2Data.cfTotal}
+                total={p2Data.totalAllTime}
                 isWinner={p2WeekWinner}
               />
             </div>
